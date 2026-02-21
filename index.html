@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Ali · modern developer</title>
+
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0c0c1a;
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* floating orbs */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(150px);
+      z-index: -1;
+      opacity: 0.8;
+      animation: floatOrb 16s infinite alternate ease-in-out;
+    }
+    body::before {
+      width: 450px;
+      height: 450px;
+      background: #7c3aed;
+      top: -100px;
+      left: -150px;
+    }
+    body::after {
+      width: 500px;
+      height: 500px;
+      background: #06b6d4;
+      bottom: -150px;
+      right: -150px;
+      animation-delay: -5s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    /* glass navbar */
+    .navbar {
+      background: rgba(10, 10, 25, 0.6);
+      backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .navbar .nav-link {
+      color: #ddd !important;
+      font-weight: 500;
+      margin: 0 0.3rem;
+      transition: 0.3s;
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem !important;
+    }
+    .navbar .nav-link:hover {
+      color: white !important;
+      background: rgba(124, 58, 237, 0.2);
+    }
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    /* section spacing & anchor offset */
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+    .section {
+      padding: 80px 0;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .hero .gradient-text {
+      background: linear-gradient(130deg, #c084fc, #2dd4bf, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: gradientShift 6s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 30%; }
+      50% { background-position: 100% 70%; }
+      100% { background-position: 0% 30%; }
+    }
+
+    .hero img {
+      max-height: 600px;          /* limit height */
+      width: 100%;                /* maintain aspect ratio */
+      animation: float 8s ease-in-out infinite;
+      border-radius: 40px;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+
+    /* modern button base (used for all buttons) */
+    .btn-modern {
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px -6px rgba(0,0,0,0.5);
+      background: transparent;
+      color: white;
+    }
+    .btn-modern::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.6s;
+    }
+    .btn-modern:hover::before {
+      left: 100%;
+    }
+    .btn-modern:hover {
+      transform: scale(1.05) translateY(-3px);
+      border-color: #7c3aed;
+      background: rgba(124, 58, 237, 0.2);
+      box-shadow: 0 0 20px #7c3aed;
+      color: white;
+    }
+    .btn-modern:active {
+      transform: scale(0.98);
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 5px;
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      border-radius: 6px;
+      margin: 0.8rem auto 0;
+      box-shadow: 0 0 15px #7c3aed;
+    }
+
+    /* skill cards */
+    .skill-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      transition: 0.4s cubic-bezier(0.2,0.9,0.3,1);
+      height: 100%;
+      box-shadow: 0 20px 30px -20px #000;
+    }
+    .skill-card:hover {
+      transform: translateY(-12px);
+      background: rgba(30, 30, 50, 0.6);
+      border-color: rgba(124, 58, 237, 0.6);
+      box-shadow: 0 30px 40px -20px #000, 0 0 30px rgba(124,58,237,0.3);
+    }
+    .skill-card p {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+    .progress {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1.8rem;
+      box-shadow: inset 0 2px 5px #000;
+    }
+    .progress-bar {
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      border-radius: 20px;
+      animation: fillBar 1.5s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 2s infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes fillBar {
+      0% { width: 0; }
+    }
+
+    /* project cards */
+    .project {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.7);
+      transition: 0.5s;
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .project img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.2,0.8,0.3,1);
+    }
+    .project:hover img {
+      transform: scale(1.08);
+    }
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.8), rgba(6, 182, 212, 0.8));
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: 0.4s;
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem;
+      gap: 0.5rem;
+    }
+    .project:hover .project-overlay {
+      opacity: 1;
+    }
+    .project-overlay i {
+      font-size: 2rem;
+      background: rgba(255,255,255,0.2);
+      padding: 10px;
+      border-radius: 50%;
+      box-shadow: 0 0 20px white;
+    }
+
+    /* contact section */
+    .contact-card {
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 60px;
+      padding: 3.5rem 2rem;
+      max-width: 750px;
+      margin: 0 auto;
+      box-shadow: 0 30px 50px -30px #000;
+    }
+    .contact-card h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+    }
+    .lead-muted {
+      color: #9ca3af;
+      font-size: 1.2rem;
+    }
+    .social-links a {
+      color: white;
+      background: #1e1e30;
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      font-size: 1.5rem;
+      margin: 0 8px;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 5px 15px -5px #000;
+    }
+    .social-links a:hover {
+      background: linear-gradient(145deg, #7c3aed, #06b6d4);
+      transform: translateY(-8px) scale(1.1);
+      box-shadow: 0 10px 25px #7c3aed;
+    }
+
+    .contact-badge {
+      display: inline-block;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      background: rgba(255,255,255,0.03);
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.05);
+      backdrop-filter: blur(5px);
+    }
+
+    /* ===== FOOTER (enhanced) ===== */
+    footer {
+      background: #060612;
+      border-top: 1px solid #1f1f30;
+      padding: 40px 0 20px;
+    }
+
+    /* new footer elements */
+    .footer-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 1.2rem;
+    }
+    .footer-link {
+      color: #a0a8c0;
+      text-decoration: none;
+      transition: color 0.2s, text-decoration-color 0.2s;
+      line-height: 2;
+    }
+    .footer-link:hover {
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-color: #7c3aed;
+      text-underline-offset: 4px;
+    }
+    .footer-description {
+      color: #9ca3af;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #a0a8c0;
+    }
+    .footer-contact-item i {
+      width: 20px;
+      color: #7c3aed;
+    }
+    .footer-divider {
+      border-color: rgba(255,255,255,0.05);
+      margin: 30px 0;
+    }
+    .back-to-top {
+      font-size: 0.9rem;
+    }
+
+    /* social icons in footer (reusing existing style with slight adjustment) */
+    .footer-social a {
+      color: white;
+      background: #1e1e30;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      margin: 0 5px;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-social a:hover {
+      background: linear-gradient(145deg, #7c3aed, #06b6d4);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px #7c3aed;
+    }
+
+    .footer-brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 3rem; }
+      .footer-description { max-width: 100%; }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Muhammad Ali</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" style="filter: invert(1);">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero container" id="home">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-8">
+        <h1>I build <span class="gradient-text">modern<br>web experiences</span></h1>
+        <p class="mt-4">Full‑stack developer creating fast, immersive & visually striking applications.</p>
+        <a href="#projects" class="btn-modern mt-3"><i class="fas fa-arrow-down me-2"></i>View projects</a>
+        <a href="#contact" class="btn-modern mt-3 ms-3">Let's talk</a>
+      </div>
+      <div class="col-lg-4 text-center ">
+        <img src="assesst/ali3.jpeg" 
+             alt="Muhammad Ali coding" class="img-fluid shadow-lg">
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section container" id="skills">
+    <h2 class="section-title text-center">Technical Power</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="skill-card">
+          <p><i class="fab fa-html5 me-2" style="color:#f06529;"></i> HTML5 <span class="float-end">95%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:95%"></div></div>
+          <p><i class="fab fa-css3-alt me-2" style="color:#2965f1;"></i> CSS / Bootstrap <span class="float-end">90%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+          <p><i class="fab fa-js me-2" style="color:#f7df1e;"></i> JavaScript <span class="float-end">85%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="skill-card">
+          <p><i class="fab fa-php me-2" style="color:#8993be;"></i> PHP <span class="float-end">80%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+          <p><i class="fab fa-laravel me-2" style="color:#ff2d20;"></i> Laravel <span class="float-end">75%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+          <p><i class="fab fa-wordpress me-2" style="color:#21759b;"></i> WordPress <span class="float-end">85%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:70%"></div></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="skill-card">
+          <p><i class="fas fa-database me-2" style="color:#00758f;"></i> MySQL <span class="float-end">85%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+          <p><i class="fas fa-code me-2" style="color:#f0db4f;"></i> JSON / AJAX <span class="float-end">80%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+          <p><i class="fab fa-git-alt me-2" style="color:#f1502f;"></i> Git <span class="float-end">75%</span></p>
+          <div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section container" id="projects">
+    <h2 class="section-title text-center">featured work</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a href="https://muhammadali767667-lang.github.io/LondonSweet-Baker/" target="_blank" style="text-decoration:none; color:white;">
+          <div class="project">
+            <img src="assesst/Londonsweets.png" alt="London Bakers">
+            <div class="project-overlay">
+              <i class="fas fa-bread-slice"></i>
+              <h5>London Bakers</h5>
+              <span style="font-size:0.9rem; background:rgba(0,0,0,0.3); padding:0.3rem 1rem; border-radius:60px;">Artisan Shop</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="https://msgvision.netlify.app/" target="_blank" style="text-decoration:none; color:white;">
+          <div class="project">
+            <img src="assesst/Furevercare.png" alt="Furever Care">
+            <div class="project-overlay">
+              <i class="fas fa-paw"></i>
+              <h5>Furever Care</h5>
+              <span style="font-size:0.9rem; background:rgba(0,0,0,0.3); padding:0.3rem 1rem; border-radius:60px;">Pet Clinic</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="https://saloon.kesug.com/salon/home.php" target="_blank" style="text-decoration:none; color:white;">
+          <div class="project">
+            <img src="assesst/Elegancesalon.png" alt="Elegance Salon">
+            <div class="project-overlay">
+              <i class="fas fa-cut"></i>
+              <h5>Elegance Salon</h5>
+              <span style="font-size:0.9rem; background:rgba(0,0,0,0.3); padding:0.3rem 1rem; border-radius:60px;">Salon Website</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact section -->
+  <section class="section" id="contact">
+    <div class="container contact-card text-center">
+      <span class="contact-badge"><i class="far fa-envelope me-2"></i> GET IN TOUCH</span>
+      <h2 class="fw-bold">Let's build something amazing</h2>
+      <p class="lead-muted my-4">Available for freelance, remote collaboration or full‑time opportunities.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="mailto:muhammadali767667@gmail.com" class="btn-modern"><i class="fas fa-envelope me-2"></i>muhammadali767667@gmail.com</a>
+        <a href="https://www.linkedin.com/in/muhammad-ali-15b89523b/" target="_blank" class="btn-modern"><i class="fab fa-linkedin me-2"></i> LinkedIn</a>
+        <a href="https://wa.me/+923110244033" target="_blank" class="btn-modern"><i class="fab fa-whatsapp me-2"></i>WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced Footer -->
+  <footer>
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <div class="footer-brand mb-3">Muhammad Ali</div>
+          <p class="footer-description">
+            Full‑stack developer creating fast, immersive & visually striking applications. 
+            Focused on modern web experiences.
+          </p>
+        </div>
+        <div class="col-md-2 offset-md-1">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#home" class="footer-link">Home</a></li>
+            <li><a href="#skills" class="footer-link">Skills</a></li>
+            <li><a href="#projects" class="footer-link">Projects</a></li>
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 offset-md-1">
+          <h5 class="footer-title">Connect</h5>
+          <div class="footer-contact-item mb-2">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:muhammadali767667@gmail.com" class="footer-link">muhammadali767667@gmail.com</a>
+          </div>
+          <div class="footer-contact-item mb-3">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/+923110244033" target="_blank" class="footer-link">+92 311 0244033</a>
+          </div>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/in/muhammad-ali-15b89523b/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/+923110244033" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:muhammadali767667@gmail.com" target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center">
+        <p class="mb-0 text-secondary">© 2025 Muhammad Ali</p>
+        <a href="#home" class="footer-link back-to-top"><i class="fas fa-arrow-up me-1"></i>Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const navbarCollapse = document.getElementById('nav');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (navbarCollapse.classList.contains('show')) {
+            new bootstrap.Collapse(navbarCollapse).hide();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
